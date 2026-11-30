@@ -1,51 +1,53 @@
 # Math Engine
 
-A C++ library for core mathematical algorithms, including **number theory**, **linear algebra**, **probability**, and **graph algorithms**. Designed for educational purposes, computational experiments, and as a foundation for more advanced math applications.
+Math Engine is a C++20 library for number theory, linear algebra, and probability. It includes a local browser calculator for experimenting with the algorithms and plotting probability distributions.
 
----
+## Run the calculator
 
-## Features
-
-### Number Theory
-- Greatest common divisor (GCD) and least common multiple (LCM)  
-- Extended Euclidean algorithm (Bezout coefficients)  
-- Primality tests and factorization (`prime_factors`, `prime_factorization`)  
-- Divisors, totients, and coprimality checks  
-- Perfect square checks
-- Modular arithmetic (`mod_add`, `mod_mul`, `mod_pow`, `mod_inverse`)  
-- Combinations and permutations (with optional modulo)  
-- Chinese Remainder Theorem  
-- Mobius and Jacobi functions  
-
-### Linear Algebra
-- Vector operations: addition, subtraction, scaling, dot product, norm, normalization  
-- Matrix operations: addition, subtraction, scaling, multiplication, transpose, determinant, inverse, RREF  
-- Matrix-vector multiplication
-
-### Probability
-- Discrete distributions: Bernoulli, Binomial, Geometric  
-- Expected value computation  
-- Monte Carlo integration and simulation  
-
-### Graphics
-- Plot a sampled function with a Cartesian grid and zero axes using `math_engine::graphics::plot_svg`.
-- Set the visible ranges, image dimensions, and sample count with `PlotOptions` in `graphics.hpp`.
-
-On macOS, run `make` from the project root to build the demo and open the Math Engine GUI in Safari. The calculator uses the C++ engine for number theory, vector and matrix operations, and probability. Choose a topic and operation, edit the example inputs, then select Calculate. Binomial probability, geometric probability, expected value, and binomial simulation display a graph of the calculation.
-
-The GUI requires Python 3 for the local server. Keep the terminal running while you use the GUI. Press Ctrl+C to stop it. Use `make OPEN=true` to start it without launching Safari.
-
-Run `make help` to see the available plots. For example, `make PLOT=parabola` opens the parabola plot.
-
-You can also build and run the example with CMake.
+On macOS, install the Xcode Command Line Tools and Python 3, then run:
 
 ```sh
-cmake -S . -B build-graphics -DMATH_ENGINE_BUILD_EXAMPLES=ON
-cmake --build build-graphics
-./build-graphics/math_engine_plot sine.svg
+git clone https://github.com/rmichailov/math_engine.git
+cd math_engine
+make
 ```
 
-Open `sine.svg` in a browser.
+The calculator opens in Safari. Select a topic and operation, edit the example inputs, and click **Calculate**. Keep the terminal open while using the calculator and press **Ctrl+C** to stop it. To open it manually, run `make OPEN=true` and visit the address printed in the terminal.
 
-### Tests
--Test Number Theory, Linear Algebra, and Probability methods
+| Topic | Try in the calculator |
+| --- | --- |
+| Number theory | Test primality, factor an integer, or find a greatest common divisor |
+| Linear algebra | Compute a dot product, multiply two matrices, or find a matrix inverse |
+| Probability | Graph a binomial or geometric distribution, visualize outcome probabilities, or plot a simulation histogram |
+
+## Use the C++ library
+
+The library includes modular arithmetic, combinatorics, vector and matrix operations, discrete distributions, Monte Carlo integration, and SVG function plotting. Public headers are in [`include/`](include/).
+
+```cpp
+#include "number_theory.hpp"
+#include "probability.hpp"
+
+int main() {
+    const auto divisor = math_engine::number_theory::gcd(84, 30);  // 6
+    const auto chance = math_engine::probability::binomial_pmf(2, 4, 0.5);  // 0.375
+}
+```
+
+Build with a C++20 compiler and CMake 3.20 or newer. The CMake library target is `math_engine`.
+
+```sh
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+The linear algebra suite currently has a known failure in the reduced row echelon form test.
+
+## Export an SVG plot
+
+On macOS, run `make PLOT=parabola` to build and open a standalone plot. Run `make help` for the available functions. For custom C++ functions, use `math_engine::graphics::plot_svg` with the axis ranges, dimensions, and sample count you want.
+
+## License
+
+[MIT](LICENSE)
