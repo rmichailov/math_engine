@@ -26,6 +26,13 @@ target_include_directories(math_engine
 )
 
 
+option(MATH_ENGINE_BUILD_EXAMPLES "Build math engine examples" OFF)
+if (MATH_ENGINE_BUILD_EXAMPLES)
+    add_executable(math_engine_plot examples/plot.cpp)
+    target_link_libraries(math_engine_plot PRIVATE math_engine)
+endif()
+
+
 # Testing
 enable_testing()
 add_subdirectory(tests)

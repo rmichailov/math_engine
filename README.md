@@ -27,5 +27,25 @@ A C++ library for core mathematical algorithms, including **number theory**, **l
 - Expected value computation  
 - Monte Carlo integration and simulation  
 
+### Graphics
+- Plot a sampled function with a Cartesian grid and zero axes using `math_engine::graphics::plot_svg`.
+- Set the visible ranges, image dimensions, and sample count with `PlotOptions` in `graphics.hpp`.
+
+On macOS, run `make` from the project root to build the demo and open the Math Engine GUI in Safari. The calculator uses the C++ engine for number theory, vector and matrix operations, and probability. Choose a topic and operation, edit the example inputs, then select Calculate. Binomial probability, geometric probability, expected value, and binomial simulation display a graph of the calculation.
+
+The GUI requires Python 3 for the local server. Keep the terminal running while you use the GUI. Press Ctrl+C to stop it. Use `make OPEN=true` to start it without launching Safari.
+
+Run `make help` to see the available plots. For example, `make PLOT=parabola` opens the parabola plot.
+
+You can also build and run the example with CMake.
+
+```sh
+cmake -S . -B build-graphics -DMATH_ENGINE_BUILD_EXAMPLES=ON
+cmake --build build-graphics
+./build-graphics/math_engine_plot sine.svg
+```
+
+Open `sine.svg` in a browser.
+
 ### Tests
 -Test Number Theory, Linear Algebra, and Probability methods
